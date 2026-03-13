@@ -1,0 +1,15 @@
+.btn-sertifikat{
+    background:#e56b6f;
+    color:white;
+    border:none;
+    border-radius:8px;
+    padding:8px 18px;
+    font-weight:500;
+    transition:0.3s;
+    }
+    
+    .btn-sertifikat:hover{
+    background:#b56576;
+    color:white;
+    transform:scale(1.05);
+    }

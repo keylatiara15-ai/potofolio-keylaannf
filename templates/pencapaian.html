@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="section-title">Pencapaian & Sertifikat</h2>
+
+<p class="text-center mb-5">
+Berikut beberapa pengalaman dan pencapaian yang saya peroleh selama menempuh pendidikan
+di bidang Rekayasa Perangkat Lunak.
+</p>
+
+<div class="row">
+
+{% for item in data %}
+
+<div class="col-md-6 mb-4">
+
+<div class="card h-100 p-3">
+
+<div class="card-body">
+
+<h5 class="card-title">🏆 {{item.judul}}</h5>
+
+<p class="text-muted">
+📅 Tahun : {{item.tahun}}
+</p>
+
+<p class="card-text">
+{{item.deskripsi}}
+</p>
+
+<hr>
+
+<!-- SERTIFIKAT BERBEDA -->
+
+{% if item.judul == "Pelatihan Kompetensi RPL" %}
+
+<a href="{{ url_for('static', filename='files/Keyla - RPL 1.pdf') }}"
+class="btn btn-cv me-2"
+target="_blank">
+
+📄 Lihat Sertifikat Pelatihan
+
+</a>
+
+{% elif item.judul == "PKL Kemenko PMK" %}
+
+<a href="{{ url_for('static', filename='files/198105112003122003_20251118202803_sertifikatmagangkemenkopmksmkippipetojo_4_signed.pdf') }}"
+class="btn btn-cv me-2"
+target="_blank">
+
+🏆 Lihat Sertifikat PKL
+
+</a>
+
+{% endif %}
+
+</div>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}
